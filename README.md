@@ -1,4 +1,112 @@
-# FarmGuardian_BE
+<div align="center">
+
+# 🌱 팜가디언 (FarmGuardian)
+
+### 귀농인과 초보 농업인을 위한 농작물 방제 판단 지원 서비스
+
+**이 약, 지금 내 밭에 뿌려도 될까?** 구역·병해충·약제를 고르면 4가지 체크로 바로 알려줍니다.
+
+[![한국연구재단 이사장상](https://img.shields.io/badge/🏆_한국연구재단-이사장상-1E5AA8?style=for-the-badge)](https://www.kado.net/news/articleView.html?idxno=2086903)
+
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-4169E1?logo=postgresql&logoColor=white)
+![PostGIS](https://img.shields.io/badge/PostGIS-336791)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
+
+<br>
+
+<img src="docs/images/award.jpg" height="300" alt="한국연구재단 이사장상 수상" />
+&nbsp;
+<img src="docs/images/team-stage.jpg" height="300" alt="최종 발표회 팀 사진" />
+
+<sub>2026 앵커×COSS 공유대학 융합 해커톤 최종 발표회 (2026 CO-SHOW, 광주 김대중컨벤션센터)</sub>
+
+</div>
+
+<br>
+
+## 🏆 수상
+
+**2026 앵커×COSS 공유대학 융합 해커톤: 한국연구재단 이사장상**
+
+- **팀:** 파랑새 & 뭉즈 (강원LRS공유대학 × 상명대학교 연합팀)
+- **일시·장소:** 2026년 11월 18~20일, 광주 김대중컨벤션센터
+- 기술력과 현장 활용 가능성을 인정받음
+
+📰 [강원도민일보: 강원LRS공유대학 연합팀 2곳, 한국연구재단이사장상 수상 (2026.11.24)](https://www.kado.net/news/articleView.html?idxno=2086903)
+
+<p align="center"><img src="docs/images/final-stage.jpg" width="600" alt="최종 발표회 무대" /></p>
+
+<br>
+
+## 💬 왜 만들었나
+
+농약은 작물·병해충마다 **등록된 약인지, 수확 며칠 전까지 써도 되는지, 몇 번까지 써도 되는지**가 다 다릅니다. 같은 계열 약을 계속 쓰면 내성이 생겨 효과도 떨어집니다. 오래 농사지은 사람은 경험으로 알지만, 귀농인과 초보 농업인은 라벨과 기준표를 일일이 찾아봐야 합니다.
+
+팜가디언은 이 확인을 한 번에 해 줍니다.
+
+<br>
+
+## ✅ 4가지 체크
+
+| | 체크 | 확인하는 것 |
+|:-:|---|---|
+| ① | **등록** | 이 작물·병해충에 등록된 약인가 |
+| ② | **시기** | 오늘 뿌리면 언제부터 수확할 수 있나 (수확 전 사용 일수) |
+| ③ | **횟수** | 이번 작기에 몇 번 썼고, 이번에 쓰면 몇 번 남나 |
+| ④ | **작용기작** | 같은 계열 약을 연속으로 써서 내성 위험이 있나 |
+
+결과는 **가능 / 주의 / 불가 / 확인 필요** 4가지로 보여 주고, 체크마다 근거를 함께 보여 줍니다. 조건에 맞는 다른 계열의 대체 약도 알려 줍니다.
+
+<br>
+
+## ✨ 주요 기능
+
+| | 기능 | 설명 |
+|:-:|---|---|
+| 🗺️ | **내 밭 등록** | 주소로 팜맵 필지를 찾아 밭을 만들고, 방향·비율로 구역을 나눔 (PostGIS 도형 분할) |
+| 🐛 | **병해충 찾기** | 증상 부위와 사진 카드로 병해충 후보를 고름 |
+| ⚖️ | **방제 판정** | 4가지 체크로 사용 가능 여부와 근거, 대체 약 표시 |
+| 📝 | **살포 기록** | 기록 저장·조회·취소. 기록이 다음 판정의 횟수·작용기작 계산에 반영 |
+| 🌦️ | **날씨** | 구역 위치의 기상청 단기예보 |
+| 📷 | **포장지 인식** | 농약 포장지 사진에서 제품 정보를 읽음 (OCR) |
+| 📦 | **창고** | 가지고 있는 약 관리 |
+
+<br>
+
+## 🗃️ 약제·병해충 데이터
+
+판정의 근거가 되는 참고 데이터를 정리해 JSON 12개로 만들었습니다 (기준일 2026-10-05).
+
+| 데이터 | 규모 |
+|---|---|
+| 작물 | 8종 |
+| 병해충 | 287종 (사진 435장, 다른 이름 31개, 발생 시기 78건) |
+| 약제 사용 기준 | 11,374건 (수확 전 사용 일수, 최대 사용 횟수) |
+| 유효 성분 | 226종 |
+| 작용기작 계열 | 72개, 연속 사용 규칙 6개 |
+| 바이러스 매개충 | 19건 |
+
+<br>
+
+## 👥 팀: 파랑새 & 뭉즈
+
+<table>
+<tr>
+<td align="center"><a href="https://github.com/somgam6373"><img src="https://github.com/somgam6373.png" width="90" /><br><b>이준혁</b></a><br><sub>백엔드 기반, 판정, 살포 기록</sub></td>
+<td align="center"><a href="https://github.com/gityhb"><img src="https://github.com/gityhb.png" width="90" /><br><b>윤혜빈</b></a><br><sub>팜맵 연동, 밭·구역</sub></td>
+<td align="center"><a href="https://github.com/hyun-sai"><img src="https://github.com/hyun-sai.png" width="90" /><br><b>최현성</b></a><br><sub>DB: 약제·병해충 데이터 구축</sub></td>
+</tr>
+</table>
+
+<sub>강원LRS공유대학 × 상명대학교 연합팀. 백엔드 팀원만 적었습니다.</sub>
+
+<br>
+
+---
+
+# 🛠 개발 문서
 
 ## 브랜치 전략
 
@@ -83,10 +191,3 @@ python -m http.server 3000        # 페이지 (CORS가 3000을 허용한다)
 - `팜가디언_아키텍처.md`, `팜가디언_판정_규칙.md`, `팜가디언_역할분담_일정.md`, `팜가디언_PRD_수정_제안.md`
 - `날짜-주제-design.md`, `날짜-주제-plan.md`: 기능별 설계와 구현 계획
 - `farmguardian_backlog_BE.xlsx`, `farmguardian_backlog_FE.xlsx`: 작업 백로그
-
-## 기사
-
- ‘파랑새 & 뭉즈’팀은 귀농인과 초보 농업인을 위한 농작물 방제 판단 지원 서비스 ‘팜가디언’을 개발해 기술력과 현장 활용 가능성을 인정받았다.
-
-출처 : 강원도민일보(https://www.kado.net) (https://www.kado.net/news/articleView.html?idxno=2086903)
-
