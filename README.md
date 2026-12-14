@@ -32,9 +32,12 @@
 
 - **팀:** 파랑새 & 뭉즈 (강원LRS공유대학 × 상명대학교 연합팀)
 - **일시·장소:** 2026년 11월 18~20일, 광주 김대중컨벤션센터
+- 교육부 주최 「2026 제3회 코쇼(CO-SHOW)」 행사 중 하나로, 전국 67개 대학, 106개 사업단, 1,000여 명이 참여
 - 기술력과 현장 활용 가능성을 인정받음
 
 📰 [강원도민일보: 강원LRS공유대학 연합팀 2곳, 한국연구재단이사장상 수상 (2026.11.24)](https://www.kado.net/news/articleView.html?idxno=2086903)
+<br>
+📰 [강원대학교: 강원LRS공유대학 2개 팀, 「앵커×COSS 공유대학 융합 해커톤」 한국연구재단이사장상 수상 (2026.11.24)](https://www.kangwon.ac.kr/ko/bbs/439/detail.do?pstSn=3294)
 
 <p align="center"><img src="docs/images/final-stage.jpg" width="600" alt="최종 발표회 무대" /></p>
 
